@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore our collection of sarees.">
+  <title>Your Saree Brand</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home" data-brand>Your Saree Brand</a>
+  <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#shop">Collections</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="cart-button" id="open-cart">Bag <span id="cart-count">0</span></button>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-content"><p class="eyebrow">THE SAREE COLLECTION</p><h1>Tradition, beautifully draped.</h1><p>Find a saree for every occasion.</p><a class="button" href="#shop">Explore collection</a></div>
+    <div class="hero-photo photo-placeholder" id="hero-photo" aria-label="Banner photograph placeholder"><span>Add your banner photograph</span></div>
+  </section>
+  <section class="shop" id="shop">
+    <div class="section-title"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your favourite</h2></div><p id="result-count" aria-live="polite"></p></div>
+    <div class="filters"><label for="search">Search sarees</label><input type="search" id="search" placeholder="Search by name or fabric"><label for="category">Category</label><select id="category"><option value="All">All sarees</option></select></div>
+    <p id="demo-note" class="demo-note">Sample catalogue — replace these products with your real stock before publishing.</p>
+    <div id="products" class="product-grid"></div>
+  </section>
+  <section class="about" id="about"><div><p class="eyebrow">OUR STORY</p><h2>Made for memorable moments.</h2></div><p id="about-text">Welcome to our saree collection. Discover styles that celebrate timeless elegance.</p></section>
+  <section class="contact" id="contact"><h2>Get in touch</h2><p>Ask us about products, availability and delivery.</p><button id="contact-button">Contact on WhatsApp</button><a id="instagram-link" hidden target="_blank" rel="noopener noreferrer">Instagram</a></section>
+</main>
+<footer><span data-brand>Your Saree Brand</span><span>© <span id="year"></span> · All rights reserved.</span></footer>
+<dialog id="cart-dialog" aria-labelledby="bag-title">
+  <div class="drawer-heading"><h2 id="bag-title">Your shopping bag</h2><button id="close-cart" class="secondary" aria-label="Close shopping bag">Close ×</button></div>
+  <div id="cart-items"></div>
+  <div class="cart-summary"><strong>Product subtotal</strong><strong id="total">₹0</strong></div>
+  <p class="small">Availability, delivery and final price are confirmed by the store. No online payment is collected.</p>
+  <button id="checkout">Request order on WhatsApp</button>
+  <p id="cart-status" role="status"></p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
