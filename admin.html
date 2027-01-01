@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS Collections | Owner dashboard</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+<script src="config.js" defer></script><script src="api.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body class="admin">
+<header class="header"><a class="brand" href="index.html" id="admin-brand">NS Collections</a><a href="index.html">View store ↗</a><button id="logout" hidden>Sign out</button></header>
+<main>
+<section class="login" id="login-panel">
+  <div class="login-card">
+    <p class="eyebrow">OWNER ACCESS</p><h1>Welcome back.</h1><p class="muted">Sign in to manage your collection.</p>
+    <form id="login-form">
+      <label>Email<input type="email" id="email" autocomplete="username" required></label>
+      <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+      <button type="submit" id="login-button">Sign in</button>
+      <p id="login-status" role="status"></p>
+    </form>
+    <p class="small">Only the account authorized during setup can edit the store. Contact the project owner to reset a password.</p>
+  </div>
+</section>
+<section id="dashboard" class="dashboard" hidden>
+  <div class="dash-title"><div><p class="eyebrow">STORE MANAGEMENT</p><h1>Overview</h1><p class="muted">Changes appear on your public website after saving.</p></div><button id="new-product">+ Add saree</button></div>
+  <div class="stats"><div><span>Total sarees</span><strong id="stat-total">0</strong></div><div><span>Published</span><strong id="stat-active">0</strong></div><div><span>Out of stock</span><strong id="stat-out">0</strong></div></div>
+  <p id="dashboard-status" role="status"></p>
+  <section class="panel">
+    <div class="panel-heading"><h2>Products</h2><input id="admin-search" type="search" aria-label="Search products" placeholder="Search your inventory"></div>
+    <div id="product-list"></div>
+  </section>
+  <section class="panel" id="settings-panel">
+    <div class="panel-heading"><h2>Store appearance & contact</h2></div>
+    <form id="settings-form">
+      <div class="form-grid">
+        <label>Brand name<input id="store-name" required maxlength="70"></label>
+        <label>Homepage heading<input id="store-heading" required maxlength="100"></label>
+        <label>Homepage subtitle<input id="store-subtitle" maxlength="160"></label>
+        <label>Public business WhatsApp number<input id="store-whatsapp" inputmode="numeric" pattern="[0-9]{10,15}" placeholder="91XXXXXXXXXX"><span class="small">Country code and digits only; this will be public.</span></label>
+        <label class="wide">Public Instagram URL<input id="store-instagram" type="url" maxlength="250" placeholder="https://www.instagram.com/yourbrand/"></label>
+        <label class="wide">About our store<textarea id="store-about" rows="4" maxlength="1500"></textarea></label>
+      </div>
+      <div class="photo-controls"><div id="banner-preview" class="preview banner-preview">No banner yet</div><div><label>Upload a banner photo<input id="banner-file" type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" id="clear-banner" class="secondary">Remove banner</button><p class="small">JPG, PNG or WebP, maximum 5 MB.</p></div></div>
+      <button type="submit">Save store settings</button><p class="form-status" id="settings-status" role="status"></p>
+    </form>
+  </section>
+</section>
+</main>
+<dialog id="product-dialog" aria-labelledby="editor-title" class="editor">
+  <div class="drawer-heading"><h2 id="editor-title">Add saree</h2><button type="button" id="close-editor" class="secondary">Close ×</button></div>
+  <form id="product-form">
+    <label>Product name<input id="p-name" required maxlength="120"></label>
+    <label>Category<input id="p-category" required maxlength="60" placeholder="e.g. Silk"></label>
+    <div class="form-grid"><label>Price (₹)<input id="p-price" type="number" min="0" max="10000000" step="1" required></label><label>Quantity in stock<input id="p-stock" type="number" min="0" max="100000" step="1" required></label></div>
+    <label>Description<textarea id="p-description" rows="4" maxlength="1500"></textarea></label>
+    <div class="preview" id="product-preview">No product photo yet</div>
+    <label>Product photograph<input id="p-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <button type="button" id="clear-photo" class="secondary">Remove photo</button>
+    <p class="small">JPG, PNG or WebP, maximum 5 MB.</p>
+    <label class="check"><input id="p-active" type="checkbox"> Publish on the website</label>
+    <button type="submit" id="save-product">Save saree</button>
+    <p id="editor-status" role="status"></p>
+  </form>
+</dialog>
+</body>
+</html>
